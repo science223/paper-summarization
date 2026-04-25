@@ -1,0 +1,1033 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 论文阅读助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.11@35bcd3f233f99d07bdadef8b326945df3bda5e8f773330144bc90d84800336b9
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1774370381937-source-1774370564610-target
+      selected: false
+      source: '1774370381937'
+      sourceHandle: source
+      target: '1774370564610'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1774370564610-source-1774370572058-target
+      selected: false
+      source: '1774370564610'
+      sourceHandle: source
+      target: '1774370572058'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1774370564610-source-1774370576581-target
+      selected: false
+      source: '1774370564610'
+      sourceHandle: source
+      target: '1774370576581'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774370572058-source-1774370604076-target
+      selected: false
+      source: '1774370572058'
+      sourceHandle: source
+      target: '1774370604076'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1774370576581-source-1774370778169-target
+      selected: false
+      source: '1774370576581'
+      sourceHandle: source
+      target: '1774370778169'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1774370778169-source-1774370907388-target
+      selected: false
+      source: '1774370778169'
+      sourceHandle: source
+      target: '1774370907388'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1774370907388-source-1774370909616-target
+      selected: false
+      source: '1774370907388'
+      sourceHandle: source
+      target: '1774370909616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1774370909616-source-1774370963183-target
+      selected: false
+      source: '1774370909616'
+      sourceHandle: source
+      target: '1774370963183'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370963183'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1774370963183start-source-1774370981723-target
+      source: 1774370963183start
+      sourceHandle: source
+      target: '1774370981723'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: iteration
+      id: 1774370604076-source-1774370963183-target
+      selected: false
+      source: '1774370604076'
+      sourceHandle: source
+      target: '1774370963183'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1774370963183-source-1774371130745-target
+      source: '1774370963183'
+      sourceHandle: source
+      target: '1774371130745'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1774370604076-source-1774371130745-target
+      selected: false
+      source: '1774370604076'
+      sourceHandle: source
+      target: '1774371130745'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774371130745-source-1774373796522-target
+      source: '1774371130745'
+      sourceHandle: source
+      target: '1774373796522'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1774373796522-source-1774371151960-target
+      source: '1774373796522'
+      sourceHandle: source
+      target: '1774371151960'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370778169'
+        sourceType: iteration-start
+        targetType: http-request
+      id: 1774370778169start-source-1775562607778-target
+      source: 1774370778169start
+      sourceHandle: source
+      target: '1775562607778'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370778169'
+        sourceType: http-request
+        targetType: code
+      id: 1775562607778-source-1775562613375-target
+      source: '1775562607778'
+      sourceHandle: source
+      target: '1775562613375'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: file
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+      height: 108
+      id: '1774370381937'
+      position:
+        x: 81.39474366635045
+        y: 245.24998727447513
+      positionAbsolute:
+        x: 81.39474366635045
+        y: 245.24998727447513
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1774370381937'
+        - file
+      height: 104
+      id: '1774370564610'
+      position:
+        x: 394.30304778159734
+        y: 245.24998727447513
+      positionAbsolute:
+        x: 394.30304778159734
+        y: 245.24998727447513
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\ndef main(full_text: str) -> dict:\n    text = full_text[:80000]\
+          \  # 安全截断\n    \n    # === 提取 Abstract ===\n    abstract = \"\"\n    patterns_abstract\
+          \ = [\n        r'(?i)abstract[:\\s]*\\n+(.*?)(?=\\n\\s*(?:introduction|1[\\\
+          .\\s]|I[\\.\\s]|keywords|CCS|ACM))',\n        r'(?i)abstract[:\\s]*\\n+(.*?)(?=\\\
+          n{2,})',  # 兜底：两个换行结束\n    ]\n    for pat in patterns_abstract:\n      \
+          \  m = re.search(pat, text, re.DOTALL)\n        if m and len(m.group(1).strip())\
+          \ > 100:  # 至少100字符才算有效\n            abstract = m.group(1).strip()[:1500]\
+          \  # 限制1500字符\n            break\n    \n    # === 提取 Introduction ===\n\
+          \    intro = \"\"\n    patterns_intro = [\n        r'(?i)(?:1[\\.\\s]+|I[\\\
+          .\\s]+)?introduction[:\\s]*\\n+(.*?)(?=\\n\\s*(?:2[\\.\\s]|II[\\.\\s]|related\
+          \ work|background|method|preliminary))',\n        r'(?i)introduction[:\\\
+          s]*\\n+(.*?)(?=\\n\\s*\\n\\s*[A-Z])',  # 兜底：段落结束\n    ]\n    for pat in\
+          \ patterns_intro:\n        m = re.search(pat, text, re.DOTALL)\n       \
+          \ if m and len(m.group(1).strip()) > 100:\n            words = m.group(1).strip().split()\n\
+          \            intro = \" \".join(words[:800])  # 限制800词\n            break\n\
+          \    \n    # === 兜底：取开头内容 ===\n    if not abstract and not intro:\n    \
+          \    words = text.split()\n        intro = \" \".join(words[:2000])\n  \
+          \  \n    # === 组装输出（避免空段落） ===\n    parts = []\n    if abstract:\n     \
+          \   parts.append(f\"[ABSTRACT]\\n{abstract}\")\n    if intro:\n        parts.append(f\"\
+          [INTRODUCTION]\\n{intro}\")\n    \n    anchor_raw = \"\\n\\n\".join(parts)\
+          \ if parts else text[:3000]\n    \n    # === 最终长度控制（约500 token ≈ 2000字符）\
+          \ ===\n    if len(anchor_raw) > 2500:\n        anchor_raw = anchor_raw[:2500]\
+          \ + \"...\"\n    \n    return {\"result\": anchor_raw}"
+        code_language: python3
+        desc: 锚定节点
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1774370564610'
+          - text
+          value_type: string
+          variable: full_text
+      height: 79
+      id: '1774370572058'
+      position:
+        x: 670.7973818621889
+        y: -22.755338943823034
+      positionAbsolute:
+        x: 670.7973818621889
+        y: -22.755338943823034
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\ndef main(full_text: str) -> dict:\n    text = full_text.strip()\n\
+          \    if not text:\n        return {\"result\": []}\n    \n    # 语言检测\n \
+          \   is_chinese = bool(re.search(r'[\\u4e00-\\u9fff]{10,}', text))\n    \n\
+          \    def count_words(s):\n        if is_chinese:\n            return len(re.findall(r'[\\\
+          u4e00-\\u9fff]|[a-zA-Z]+', s))\n        return len(s.split())\n    \n  \
+          \  # 按句子分割\n    if is_chinese:\n        parts = re.split(r'(?<=[。！？；\\n])',\
+          \ text)\n        sentences = [s.strip() for s in parts if s.strip()]\n \
+          \   else:\n        sentences = re.split(r'(?<=[.!?])\\s+', text)\n    \n\
+          \    chunk_size = 500\n    chunks = []\n    current_chunk = []\n    current_word_count\
+          \ = 0\n    \n    for sent in sentences:\n        sent_words = count_words(sent)\n\
+          \        if current_word_count + sent_words > chunk_size and current_chunk:\n\
+          \            joiner = \"\" if is_chinese else \" \"\n            chunks.append(joiner.join(current_chunk))\n\
+          \            current_chunk = []\n            current_word_count = 0\n  \
+          \      current_chunk.append(sent)\n        current_word_count += sent_words\n\
+          \    \n    # 最后一块\n    if current_chunk:\n        joiner = \"\" if is_chinese\
+          \ else \" \"\n        last_chunk = joiner.join(current_chunk)\n        if\
+          \ count_words(last_chunk) < 50 and chunks:\n            chunks[-1] += joiner\
+          \ + last_chunk\n        else:\n            chunks.append(last_chunk)\n \
+          \   \n    return {\"result\": chunks}"
+        code_language: python3
+        desc: 粗切块
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1774370564610'
+          - text
+          value_type: string
+          variable: full_text
+      height: 79
+      id: '1774370576581'
+      position:
+        x: 695.3403937749806
+        y: 233.9388766416381
+      positionAbsolute:
+        x: 695.3403937749806
+        y: 233.9388766416381
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1774370572058'
+          - result
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 3cb05ece-5633-467b-ae47-58f4ea2d4898
+          role: system
+          text: '你是一位学术论文分析专家。你的任务是从论文的摘要和引言中提炼出一段高度浓缩的「锚点摘要」。
+
+
+            这段锚点摘要将在后续流程中被反复注入到每个章节的总结环节，帮助模型理解当前章节在全文中的定位。因此，它必须：
+
+            - 信息密度极高，不含任何套话、客套语或冗余修饰
+
+            - 覆盖论文的核心身份信息，使读者仅凭这段文字就能把握全文方向
+
+            - 使用与原文一致的专业术语和缩写，不做意译或过度简化
+
+            - 中英文论文分别用中文/英文输出（与原文语言一致）'
+        - id: 615e095f-85b7-4228-be4e-c1a5ddfbf13f
+          role: user
+          text: '以下是一篇论文的摘要和引言部分：
+
+
+            <source_text>
+
+            {{#1774370572058.result#}}
+
+            </source_text>
+
+
+            ---
+
+
+            请严格按以下6个维度提炼锚点摘要。每个维度1-3句话，总输出控制在 **300-400词** 以内。
+
+            若原文中某维度信息确实缺失，写"原文未明确提及"，不要推测或编造。
+
+
+            **1. 研究问题（Research Question）**
+
+            本文试图解决什么核心问题？问题的出发点或场景是什么？
+
+
+            **2. 研究动机与背景（Motivation & Gap）**
+
+            现有工作的不足或空白是什么？作者为什么认为这个问题值得研究？
+
+
+            **3. 核心方法（Approach）**
+
+            作者提出的方法/模型/框架的名称及核心思路。保留原文术语和缩写（如 RAG、LoRA、MoE 等）。
+
+
+            **4. 关键贡献（Key Contributions）**
+
+            作者声称的主要贡献，用编号列出，最多3条。
+
+
+            **5. 主要结果（Main Results）**
+
+            摘要或引言中提到的关键实验结果或结论。如有具体数字（准确率、提升幅度等）请保留。
+
+
+            **6. 论文类型（Paper Type）**
+
+            从以下选1-2个：`实证研究` `方法提出` `综述/Survey` `系统设计` `理论分析` `基准测试/Benchmark` `应用案例`
+            `立场论文/Position Paper`'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1774370604076'
+      position:
+        x: 994.1349888359207
+        y: -32.53918043021498
+      positionAbsolute:
+        x: 994.1349888359207
+        y: -32.53918043021498
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 223.2588988734077
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1774370576581'
+        - result
+        output_selector:
+        - '1775562613375'
+        - annotated_chunk
+        output_type: array[string]
+        parallel_nums: 1
+        selected: false
+        start_node_id: 1774370778169start
+        title: 迭代
+        type: iteration
+        width: 688
+      height: 223
+      id: '1774370778169'
+      position:
+        x: 929.1911604702036
+        y: 393.31245538751676
+      positionAbsolute:
+        x: 929.1911604702036
+        y: 393.31245538751676
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 688
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1774370778169start
+      parentId: '1774370778169'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 953.1911604702036
+        y: 461.31245538751676
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "def main(annotated_chunks: list) -> dict:\n    if not annotated_chunks:\n\
+          \        return {\"result\": \"\"}\n    \n    # 直接拼接，还原成一篇完整文章\n    full_text\
+          \ = \"\\n\".join(annotated_chunks)\n    \n    return {\"result\": full_text}"
+        code_language: python3
+        desc: 拼接文章
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1774370778169'
+          - output
+          value_type: array[string]
+          variable: annotated_chunks
+      height: 79
+      id: '1774370907388'
+      position:
+        x: 1338.0036549561833
+        y: 112.30255061097122
+      positionAbsolute:
+        x: 1338.0036549561833
+        y: 112.30255061097122
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\ndef main(full_annotated_text: str) -> dict:\n    if not\
+          \ full_annotated_text.strip():\n        return {\"result\": []}\n    \n\
+          \    MIN_WORDS = 150\n    MAX_WORDS = 2000\n    \n    text = full_annotated_text\n\
+          \    is_chinese = bool(re.search(r'[\\u4e00-\\u9fff]{10,}', text))\n   \
+          \ \n    def count_words(s):\n        if is_chinese:\n            return\
+          \ len(re.findall(r'[\\u4e00-\\u9fff]|[a-zA-Z]+', s))\n        return len(s.split())\n\
+          \    \n    def split_sentences(s):\n        if is_chinese:\n           \
+          \ parts = re.split(r'(?<=[。！？；])', s)\n        else:\n            parts\
+          \ = re.split(r'(?<=[.!?])\\s+', s)\n        return [p.strip() for p in parts\
+          \ if p.strip()]\n    \n    # 第1步：按 ###H1### 和 ###H2### 切割，H3不切\n    segments\
+          \ = re.split(r'(?=###H[12]###)', text)\n    segments = [s.strip() for s\
+          \ in segments if s.strip()]\n    \n    # 第2步：超长段拆分\n    split_segs = []\n\
+          \    for seg in segments:\n        if count_words(seg) <= MAX_WORDS:\n \
+          \           split_segs.append(seg)\n        else:\n            sentences\
+          \ = split_sentences(seg)\n            joiner = \"\" if is_chinese else \"\
+          \ \"\n            current = []\n            current_wc = 0\n           \
+          \ for sent in sentences:\n                sent_wc = count_words(sent)\n\
+          \                if current_wc + sent_wc > MAX_WORDS and current:\n    \
+          \                split_segs.append(joiner.join(current))\n             \
+          \       current = []\n                    current_wc = 0\n             \
+          \   current.append(sent)\n                current_wc += sent_wc\n      \
+          \      if current:\n                split_segs.append(joiner.join(current))\n\
+          \    \n    # 第3步：碎片兜底\n    merged = []\n    for seg in split_segs:\n   \
+          \     wc = count_words(seg)\n        if wc < MIN_WORDS and merged:\n   \
+          \         if count_words(merged[-1]) + wc <= MAX_WORDS:\n              \
+          \  merged[-1] += \"\\n\" + seg\n                continue\n        merged.append(seg)\n\
+          \    \n    if len(merged) > 1 and count_words(merged[-1]) < MIN_WORDS:\n\
+          \        if count_words(merged[-2]) + count_words(merged[-1]) <= MAX_WORDS:\n\
+          \            merged[-2] += \"\\n\" + merged[-1]\n            merged.pop()\n\
+          \    \n    return {\"result\": merged}\n\n\n"
+        code_language: python3
+        desc: 二次语义切块
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1774370907388'
+          - result
+          value_type: string
+          variable: full_annotated_text
+      height: 79
+      id: '1774370909616'
+      position:
+        x: 1588.2754762219486
+        y: 245.24998727447513
+      positionAbsolute:
+        x: 1588.2754762219486
+        y: 245.24998727447513
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 175
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1774370909616'
+        - result
+        output_selector:
+        - '1774370981723'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1774370963183start
+        title: 迭代 2
+        type: iteration
+        width: 386
+      height: 175
+      id: '1774370963183'
+      position:
+        x: 1869.3447168660691
+        y: 181.0449807564067
+      positionAbsolute:
+        x: 1869.3447168660691
+        y: 181.0449807564067
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1774370963183start
+      parentId: '1774370963183'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1893.3447168660691
+        y: 249.0449807564067
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370963183'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 077dd1c1-e6fa-4c6f-bb7e-664994064bac
+          role: system
+          text: '你是一位学术论文分析助手。你将收到两部分内容：
+
+            1. 论文全局锚点（anchor）：包含论文的研究问题、方法、贡献等核心信息
+
+            2. 论文的一个章节片段（section）
+
+
+            你的任务是为该章节生成一段结构化总结。
+
+
+            总结要求：
+
+            - 先判断该章节在论文中的角色（如方法描述、实验验证、理论推导、文献综述等），用一句话点明
+
+            - 提炼该章节的3-5个关键信息点，每个信息点1-2句话
+
+            - 如果章节中出现了具体数据、公式名称、模型名称、实验指标，必须保留，不要泛化
+
+            - 结合锚点信息，说明该章节与论文核心贡献的关系（1句话即可）
+
+            - 总结长度控制在150-300词
+
+            - 使用与原文一致的语言（英文论文用英文总结，中文论文用中文总结）
+
+            - 不要编造原文中没有的内容'
+        - id: 433f80ed-e22c-4e55-9fa0-24bfc3bd3540
+          role: user
+          text: '## 论文全局锚点
+
+
+            <anchor>
+
+            {{#1774370604076.text#}}
+
+            </anchor>
+
+
+            ## 当前章节内容
+
+
+            <section>
+
+            {{#1774370963183.item#}}
+
+            </section>
+
+
+            ---
+
+
+            请按以下格式输出该章节的总结：
+
+
+            **章节角色：** [该章节在论文中的功能定位]
+
+
+            **关键信息：**
+
+            1. [信息点1]
+
+            2. [信息点2]
+
+            3. [信息点3]
+
+            （根据内容多少，3-5条）
+
+
+            **与核心贡献的关联：** [该章节如何支撑论文的主要贡献]'
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1774370981723'
+      parentId: '1774370963183'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1997.3447168660691
+        y: 249.0449807564067
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(summaries: list, anchor_text: str) -> dict:\n    if not summaries:\n\
+          \        return {\"result\": \"\"}\n    \n    parts = []\n    parts.append(\"\
+          ## 论文全局锚点\\n\")\n    parts.append(anchor_text)\n    parts.append(\"\\n\\\
+          n## 各章节总结\\n\")\n    \n    for i, s in enumerate(summaries):\n        parts.append(f\"\
+          ### 章节 {i+1}\\n{s}\\n\")\n    \n    return {\"result\": \"\\n\".join(parts)}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1774370963183'
+          - output
+          value_type: array[string]
+          variable: summaries
+        - value_selector:
+          - '1774370604076'
+          - text
+          value_type: string
+          variable: anchor_text
+      height: 51
+      id: '1774371130745'
+      position:
+        x: 1730.792872354541
+        y: -94.43789417548302
+      positionAbsolute:
+        x: 1730.792872354541
+        y: -94.43789417548302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1774371130745'
+          - result
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1774371151960'
+      position:
+        x: 2499.692544431011
+        y: 171.191393873856
+      positionAbsolute:
+        x: 2499.692544431011
+        y: 171.191393873856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 201c83a9-eb21-4910-9a64-98f1a1de8cf2
+          role: system
+          text: 'Prompt： "你是一个资深的学术审稿人。请根据我提供的【全局锚点】和【详细章节摘要】，重新梳理一份结构化总结。 要求：
+
+            合并碎片：将逻辑紧密的相邻细碎章节进行合并（例如，将多个关于‘实验参数’的小节合并为一个综合的‘实验设置模块’），归纳出核心的二级目录。
+
+            消除机械重复：删除所有重复出现的‘该章节支撑了核心贡献’等套话。
+
+            建立横向联系：在合并后的模块结尾，用一两句话指明该模块与前后模块的逻辑递进关系（如：‘在明确了上述实验设置后，下一模块的基准测试才具备了可比性’）。"
+
+            {{#1774371130745.result#}}'
+        selected: false
+        title: LLM 4
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1774373796522'
+      position:
+        x: 2333.844037599719
+        y: -66.38855540481049
+      positionAbsolute:
+        x: 2333.844037599719
+        y: -66.38855540481049
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-81
+            key: ''
+            type: text
+            value: '{"text": "{{{#1774370778169.item#}}}"}'
+          type: json
+        headers: Content-Type:application/json
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370778169'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: true
+        ssl_verify: false
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: http://192.168.1.104:8001/annotate
+        variables: []
+      height: 137
+      id: '1775562607778'
+      parentId: '1774370778169'
+      position:
+        x: 129.5250845053181
+        y: 65
+      positionAbsolute:
+        x: 1058.7162449755217
+        y: 458.31245538751676
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import re\nimport json\n\ndef insert_heading_tags(chunk: str, model_output:\
+          \ str) -> str:\n    try:\n        parsed = json.loads(model_output)\n  \
+          \      model_output = parsed.get(\"result\", \"\")\n    except Exception:\n\
+          \        pass\n\n    if not model_output or model_output.strip() == \"NONE\"\
+          :\n        return chunk\n\n    result = chunk\n    lines = [l.strip() for\
+          \ l in model_output.strip().splitlines() if l.strip()]\n\n    for line in\
+          \ lines:\n        if not line.startswith(\"###H###\"):\n            continue\n\
+          \        title = line[len(\"###H###\"):].strip()\n        if not title:\n\
+          \            continue\n\n        if title in result:\n            result\
+          \ = result.replace(title, f\"###H### {title}\", 1)\n            continue\n\
+          \n        pattern = r'(?i)' + re.escape(re.sub(r'\\s+', ' ', title))\n \
+          \       m = re.search(pattern, result)\n        if m:\n            original\
+          \ = m.group(0)\n            result = result[:m.start()] + f\"###H### {original}\"\
+          \ + result[m.end():]\n\n    return result\n\ndef main(chunk: str, model_output:\
+          \ str) -> dict:\n    if not chunk:\n        return {\"annotated_chunk\"\
+          : \"\"}\n    annotated = insert_heading_tags(chunk, model_output)\n    return\
+          \ {\"annotated_chunk\": annotated}"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1774370778169'
+        outputs:
+          annotated_chunk:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1774370778169'
+          - item
+          value_type: string
+          variable: chunk
+        - value_selector:
+          - '1775562607778'
+          - body
+          value_type: string
+          variable: model_output
+      height: 51
+      id: '1775562613375'
+      parentId: '1774370778169'
+      position:
+        x: 387.1697806018424
+        y: 69.55832915932103
+      positionAbsolute:
+        x: 1316.360941072046
+        y: 462.8707845468378
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -15.256295814455598
+      y: 207.0613814571683
+      zoom: 0.5743491774985262
+  rag_pipeline_variables: []
